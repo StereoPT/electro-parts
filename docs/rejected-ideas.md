@@ -10,6 +10,11 @@ Electro Parts is a personal inventory of the electronic components one person ow
 
 - Nothing has been rejected yet. When an `auto-improve` PR is closed without merging, add its idea here with the reason.
 
+## Off limits for the automation
+
+- **The database schema and migrations** (`prisma/`). Nothing in an automated run can verify a migration. Do not edit the schema or add a migration.
+- **Real inventory data.** This repository is public. Never read, copy or commit real component lists or purchase history, not even as test data or examples. Use obviously fake data instead.
+
 ## Deliberate design decisions (do not contradict)
 
 These come from `GLOSSARY.md` and `docs/adr/`. Do not propose changes that go against them.
