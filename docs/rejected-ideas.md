@@ -1,0 +1,39 @@
+# Rejected and Out-of-Scope Ideas
+
+Read this before proposing any change. It lists ideas that were considered and rejected, features that already exist, design decisions that are deliberate, and work that is already planned. Do not re-propose or redo anything listed here.
+
+## How Electro Parts is used
+
+Electro Parts is a personal inventory of the electronic components one person owns. It is a small tool for one user, not a shared or commercial product. Improvements should fit that: clarity of the inventory, fast and low-friction data entry, trustworthy quantities, and polish. Multi-user, collaboration and public-facing features do not fit.
+
+## Rejected
+
+- Nothing has been rejected yet. When an `auto-improve` PR is closed without merging, add its idea here with the reason.
+
+## Deliberate design decisions (do not contradict)
+
+These come from `GLOSSARY.md` and `docs/adr/`. Do not propose changes that go against them.
+
+- **Quantity changes only through Adjustments** (ADR 0002). Quantity is a baseline when a Component is created and read-only afterwards. Do not add free editing of Quantity.
+- **Adjustments are immutable.** There is no edit or delete for an Adjustment. A mistake is fixed with a new Adjustment.
+- **Adjustments have two kinds only: Purchase and Usage.** Do not add other kinds.
+- **No project model.** Usage names the project in its reason text. Do not add allocation, reservation or a projects entity.
+- **Categories are a flat list.** They do not nest, and a Component has at most one Category. Do not add nesting, tags or multiple Categories.
+- **Names are compared exactly.** "NE555" and "ne555" are two Components. Do not add case-insensitive matching or merging.
+- **Data access goes through Server Actions** (ADR 0001). Do not add hand-written Route Handlers or a parallel REST layer.
+
+## Already built (do not re-propose)
+
+- Components: list, add, update and delete, with name, manufacturer, description and quantity
+- Categories: a flat list with add, update and delete, and the number of Components in each
+- Minimum Quantity, with low stock and out of stock states
+- Adjustments (Purchase and Usage) with a date and a reason
+- A read-only Adjustments page listing every Adjustment, newest first
+- PostgreSQL through Prisma, and a Dockerfile for building the app image
+
+## Already planned (do not duplicate)
+
+- A dashboard page
+- A component details page
+- A category details page
+- CI: version bumping and container image creation on each release, like Coin Guard
