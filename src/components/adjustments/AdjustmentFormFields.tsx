@@ -35,9 +35,36 @@ export const AdjustmentFormFields = ({
 }: AdjustmentFormFieldsProps) => {
   const { control, watch } = useFormContext<recordAdjustmentSchemaType>();
   const isUsage = watch("kind") === "USAGE";
+  const units = watch("units");
+  const hasUnits = Number.isInteger(units) && units >= 1;
+  const quantityAfter = hasUnits
+    ? isUsage
+      ? quantity - units
+      : quantity + units
+    : null;
 
   return (
     <FieldGroup>
+      <p
+        aria-live="polite"
+        className="rounded-md bg-muted px-3 py-2 text-sm text-muted-foreground"
+      >
+        Current quantity: <b className="text-foreground">{quantity}</b>
+        {quantityAfter !== null && (
+          <>
+            {" → "}
+            after this adjustment:{" "}
+            <b
+              className={
+                quantityAfter < 0 ? "text-destructive" : "text-foreground"
+              }
+            >
+              {quantityAfter}
+            </b>
+          </>
+        )}
+      </p>
+
       <Controller
         control={control}
         name="kind"
