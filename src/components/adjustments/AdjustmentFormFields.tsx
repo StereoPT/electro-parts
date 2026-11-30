@@ -6,6 +6,7 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { DatePicker } from "@/components/layout/DatePicker";
 import { Input } from "@/components/ui/input";
 import {
@@ -17,6 +18,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import type { recordAdjustmentSchemaType } from "@/schemas/adjustmentSchema";
+import { PackageIcon } from "lucide-react";
 import { Controller, useFormContext } from "react-hook-form";
 
 const KIND_ITEMS = [
@@ -36,34 +38,29 @@ export const AdjustmentFormFields = ({
   const { control, watch } = useFormContext<recordAdjustmentSchemaType>();
   const isUsage = watch("kind") === "USAGE";
   const units = watch("units");
-  const hasUnits = Number.isInteger(units) && units >= 1;
-  const quantityAfter = hasUnits
-    ? isUsage
-      ? quantity - units
-      : quantity + units
-    : null;
+  const delta = isUsage ? -units : units;
+  const quantityAfter =
+    Number.isInteger(units) && units >= 1 ? quantity + delta : null;
 
   return (
     <FieldGroup>
-      <p
+      <Alert
         aria-live="polite"
-        className="rounded-md bg-muted px-3 py-2 text-sm text-muted-foreground"
+        role="status"
+        variant={
+          quantityAfter !== null && quantityAfter < 0
+            ? "destructive"
+            : "default"
+        }
       >
-        Current quantity: <b className="text-foreground">{quantity}</b>
+        <PackageIcon />
+        <AlertTitle>Current quantity: {quantity}</AlertTitle>
         {quantityAfter !== null && (
-          <>
-            {" → "}
-            after this adjustment:{" "}
-            <b
-              className={
-                quantityAfter < 0 ? "text-destructive" : "text-foreground"
-              }
-            >
-              {quantityAfter}
-            </b>
-          </>
+          <AlertDescription>
+            After this adjustment: <b>{quantityAfter}</b>
+          </AlertDescription>
         )}
-      </p>
+      </Alert>
 
       <Controller
         control={control}
