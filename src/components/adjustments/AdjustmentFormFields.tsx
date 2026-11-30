@@ -6,6 +6,7 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { DatePicker } from "@/components/layout/DatePicker";
 import { Input } from "@/components/ui/input";
 import {
@@ -17,6 +18,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import type { recordAdjustmentSchemaType } from "@/schemas/adjustmentSchema";
+import { PackageIcon } from "lucide-react";
 import { Controller, useFormContext } from "react-hook-form";
 
 const KIND_ITEMS = [
@@ -35,9 +37,31 @@ export const AdjustmentFormFields = ({
 }: AdjustmentFormFieldsProps) => {
   const { control, watch } = useFormContext<recordAdjustmentSchemaType>();
   const isUsage = watch("kind") === "USAGE";
+  const units = watch("units");
+  const delta = isUsage ? -units : units;
+  const quantityAfter =
+    Number.isInteger(units) && units >= 1 ? quantity + delta : null;
 
   return (
     <FieldGroup>
+      <Alert
+        aria-live="polite"
+        role="status"
+        variant={
+          quantityAfter !== null && quantityAfter < 0
+            ? "destructive"
+            : "default"
+        }
+      >
+        <PackageIcon />
+        <AlertTitle>Current quantity: {quantity}</AlertTitle>
+        {quantityAfter !== null && (
+          <AlertDescription>
+            After this adjustment: <b>{quantityAfter}</b>
+          </AlertDescription>
+        )}
+      </Alert>
+
       <Controller
         control={control}
         name="kind"
