@@ -5,6 +5,7 @@ export const defaultComponentValues = {
   quantity: 0,
   minimumQuantity: 0,
   manufacturer: "",
+  model: "",
   categoryId: null,
   description: "",
 };
@@ -27,6 +28,11 @@ export const addComponentSchema = z.object({
     .string()
     .trim()
     .max(100, "Manufacturer must be 100 characters or fewer")
+    .optional(),
+  model: z
+    .string()
+    .trim()
+    .max(100, "Model must be 100 characters or fewer")
     .optional(),
   categoryId: z.string().nullable().optional(),
   description: z

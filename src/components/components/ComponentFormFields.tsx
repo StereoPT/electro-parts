@@ -88,6 +88,18 @@ export const ComponentFormFields = ({
 
       <Controller
         control={control}
+        name="model"
+        render={({ field, fieldState }) => (
+          <Field data-invalid={!!fieldState.error}>
+            <FieldLabel htmlFor={`${formId}-model`}>Model</FieldLabel>
+            <Input {...field} id={`${formId}-model`} placeholder="Model" />
+            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+          </Field>
+        )}
+      />
+
+      <Controller
+        control={control}
         name="categoryId"
         render={({ field, fieldState }) => (
           <Field data-invalid={!!fieldState.error}>
