@@ -10,6 +10,18 @@ export const componentColumns: ColumnDef<ComponentRow>[] = [
   {
     accessorKey: "name",
     header: "Name",
+    cell: ({ row }) => {
+      const { name, model } = row.original;
+
+      return (
+        <div className="flex flex-col">
+          <span>{name}</span>
+          {model && (
+            <span className="text-muted-foreground text-xs">{model}</span>
+          )}
+        </div>
+      );
+    },
   },
   {
     accessorKey: "manufacturer",

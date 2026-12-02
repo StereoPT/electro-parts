@@ -46,6 +46,7 @@ export const EditComponentDialog = ({
       ? {
           name: component.name,
           manufacturer: component.manufacturer ?? undefined,
+          model: component.model ?? undefined,
           categoryId: component.categoryId,
           quantity: component.quantity,
           minimumQuantity: component.minimumQuantity,

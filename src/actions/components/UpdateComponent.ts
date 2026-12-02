@@ -8,7 +8,7 @@ import {
 } from "@/schemas/componentSchema";
 
 const DUPLICATE_COMPONENT_MESSAGE =
-  "A component with this name and manufacturer already exists.";
+  "A component with this name, manufacturer and model already exists.";
 
 export const UpdateComponent = async (
   componentId: string,
