@@ -5,7 +5,7 @@ A personal inventory of the electronic components one person owns, and how many 
 ## Language
 
 **Component**:
-A distinct kind of electronic part the owner has, together with how many of it they hold (e.g. "10kΩ resistor, 0805, 1%, qty 200"). One Component per kind of part, not per physical unit. A Component is identified by its name together with its Manufacturer, so the same name from two Manufacturers is two Components. Names and Manufacturers are compared exactly, so "NE555" and "ne555" are two Components.
+A distinct kind of electronic part the owner has, together with how many of it they hold (e.g. "10kΩ resistor, 0805, 1%, qty 200"). One Component per kind of part, not per physical unit. A Component is identified by its name together with its Manufacturer and its Model, so the same name from two Manufacturers, or with two Models, is two Components. Names, Manufacturers and Models are compared exactly, so "NE555" and "ne555" are two Components.
 _Avoid_: Part, item, product
 
 **Quantity**:
@@ -15,6 +15,10 @@ _Avoid_: Stock, amount, count
 **Manufacturer**:
 The company that makes a Component (e.g. "Yageo", "Texas Instruments").
 _Avoid_: Brand, vendor, supplier
+
+**Model**:
+The manufacturer's designation for a Component (e.g. "G5LE-14"). Optional: a Component with no Model has an empty one. It is kept apart from the name, so a Component named "5VDC Relay" has the Model "G5LE-14".
+_Avoid_: Part number, SKU, type
 
 **Category**:
 A named group the owner files Components under (e.g. "Resistors", "Capacitors"). Categories are a flat list: they do not nest. A Component belongs to at most one Category; a Component with none is **uncategorized**. A Category is identified by its name alone, and names are compared exactly, so "Resistors" and "resistors" are two Categories.
