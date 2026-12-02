@@ -24,5 +24,16 @@ export const Adjustments = () => {
     );
   }
 
-  return <DataTable columns={adjustmentColumns} data={adjustments} />;
+  return (
+    <DataTable
+      columns={adjustmentColumns}
+      config={{
+        search: {
+          filterFields: ["reason"],
+          placeholder: "Search reasons or projects…",
+        },
+      }}
+      data={adjustments}
+    />
+  );
 };
