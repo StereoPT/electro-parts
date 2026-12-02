@@ -5,17 +5,23 @@ import { ComponentActions } from "@/components/components/ComponentActions";
 import { StockBadge } from "@/components/components/StockBadge";
 import { Badge } from "@/components/ui/badge";
 import type { ColumnDef } from "@tanstack/react-table";
+import Link from "next/link";
 
 export const componentColumns: ColumnDef<ComponentRow>[] = [
   {
     accessorKey: "name",
     header: "Name",
     cell: ({ row }) => {
-      const { name, model } = row.original;
+      const { id, name, model } = row.original;
 
       return (
         <div className="flex flex-col">
-          <span>{name}</span>
+          <Link
+            className="self-start hover:underline"
+            href={`/components/${id}`}
+          >
+            {name}
+          </Link>
           {model && (
             <span className="text-muted-foreground text-xs">{model}</span>
           )}

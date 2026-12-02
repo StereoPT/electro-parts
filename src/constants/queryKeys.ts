@@ -10,4 +10,10 @@ export const KEYS = {
   category: (categoryId: string) => [CATEGORIES, categoryId],
 
   adjustments: [ADJUSTMENTS],
+  // Starts with ADJUSTMENTS, so invalidating KEYS.adjustments refreshes it too.
+  componentAdjustments: (componentId: string) => [
+    ADJUSTMENTS,
+    COMPONENTS,
+    componentId,
+  ],
 } as const;

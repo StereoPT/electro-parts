@@ -2,14 +2,10 @@
 
 import { prisma } from "@/lib/prisma";
 
+// Returns null for an unknown id so the details page can show not-found.
 export const GetComponent = async (componentId: string) => {
-  const component = await prisma.component.findUnique({
+  return prisma.component.findUnique({
     where: { id: componentId },
+    include: { category: { select: { name: true } } },
   });
-
-  if (!component) {
-    throw new Error(`Component with ID ${componentId} not found`);
-  }
-
-  return component;
 };
