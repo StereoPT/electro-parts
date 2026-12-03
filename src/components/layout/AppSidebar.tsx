@@ -11,6 +11,7 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from "@/components/ui/sidebar";
+import { ROUTES } from "@/constants/routes";
 import {
   Cpu,
   History,
@@ -37,7 +38,7 @@ type GroupedRoute = {
 const groupRoutes: GroupedRoute[] = [
   {
     key: "dashboard",
-    items: [{ icon: LayoutDashboard, title: "Dashboard", url: "/" }],
+    items: [{ icon: LayoutDashboard, title: "Dashboard", url: ROUTES.home }],
   },
   {
     key: "mainMenu",
@@ -46,25 +47,25 @@ const groupRoutes: GroupedRoute[] = [
       {
         icon: Cpu,
         title: "Components",
-        url: "/components",
+        url: ROUTES.components,
       },
       {
         icon: Tags,
         title: "Categories",
-        url: "/categories",
+        url: ROUTES.categories,
       },
       {
         icon: History,
         title: "Adjustments",
-        url: "/adjustments",
+        url: ROUTES.adjustments,
       },
     ],
   },
 ];
 
 const isActive = (routeUrl: string, currentPath: string) => {
-  if (routeUrl === "/") {
-    return currentPath === "/";
+  if (routeUrl === ROUTES.home) {
+    return currentPath === ROUTES.home;
   }
 
   return currentPath === routeUrl || currentPath.startsWith(`${routeUrl}/`);
@@ -79,7 +80,7 @@ export const AppSidebar = () => {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton
-              render={<Link href="/" />}
+              render={<Link href={ROUTES.home} />}
               size="lg"
               tooltip="Electro Parts"
             >
