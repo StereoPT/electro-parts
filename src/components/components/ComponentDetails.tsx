@@ -6,20 +6,14 @@ import { EmptyState } from "@/components/layout/EmptyState";
 import { LoadingState } from "@/components/layout/LoadingState";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { adjustmentColumns } from "@/constants/adjustmentColumns";
 import { useComponentAdjustments } from "@/hooks/adjustments/useComponentAdjustments";
 import { useComponent } from "@/hooks/components/useComponent";
 import { DataTable } from "@stereopt/data-table";
+import { cn } from "cn";
 import { History } from "lucide-react";
-import { useMemo } from "react";
 
-// The history belongs to one Component, so its name column is redundant.
 const historyColumns = adjustmentColumns.filter(
   (column) => column.id !== "component",
 );
@@ -28,40 +22,25 @@ type ComponentDetailsProps = {
   componentId: string;
 };
 
-type StatProps = {
+type FieldProps = {
   label: string;
-  value: number | string;
-  hint: string;
+  className?: string;
+  children: React.ReactNode;
 };
 
-const Stat = ({ label, value, hint }: StatProps) => (
-  <Card size="sm">
-    <CardHeader>
-      <CardDescription>{label}</CardDescription>
-      <CardTitle className="text-2xl tabular-nums">{value}</CardTitle>
-      <CardDescription className="text-xs">{hint}</CardDescription>
-    </CardHeader>
-  </Card>
+const Field = ({ label, className, children }: FieldProps) => (
+  <div className={cn("flex flex-col gap-0.5", className)}>
+    <dt className="text-muted-foreground text-xs uppercase tracking-wide">
+      {label}
+    </dt>
+    <dd className="text-sm">{children}</dd>
+  </div>
 );
 
 export const ComponentDetails = ({ componentId }: ComponentDetailsProps) => {
   const { data: component } = useComponent(componentId);
   const { data: adjustments } = useComponentAdjustments(componentId);
 
-  const totals = useMemo(() => {
-    if (!adjustments) return null;
-
-    return adjustments.reduce(
-      (sum, { kind, units }) => {
-        if (kind === "PURCHASE") sum.purchased += units;
-        else sum.used += units;
-        return sum;
-      },
-      { purchased: 0, used: 0 },
-    );
-  }, [adjustments]);
-
-  // Also covers the moment after a delete, before navigating back to the table.
   if (!component) {
     return (
       <>
@@ -83,60 +62,58 @@ export const ComponentDetails = ({ componentId }: ComponentDetailsProps) => {
       />
 
       <div className="flex flex-1 flex-col gap-6 p-4">
-        <div className="flex flex-col gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="font-heading font-medium text-xl">{name}</h2>
-            <StockBadge
-              minimumQuantity={component.minimumQuantity}
-              quantity={component.quantity}
-              showInStock
-            />
+        <Card className="gap-0 py-0 lg:flex-row">
+          <div className="flex flex-1 flex-col gap-4 py-4">
+            <CardHeader>
+              <div className="flex flex-wrap items-center gap-2">
+                <CardTitle className="text-xl">{name}</CardTitle>
+                <StockBadge
+                  minimumQuantity={component.minimumQuantity}
+                  quantity={component.quantity}
+                  showInStock
+                />
+              </div>
+            </CardHeader>
+            <CardContent>
+              <dl className="grid grid-cols-2 content-start gap-4 sm:grid-cols-3">
+                <Field label="Manufacturer">{manufacturer || "-"}</Field>
+                <Field label="Model">{model || "-"}</Field>
+                <Field label="Category">
+                  {category ? (
+                    <Badge variant="outline">{category.name}</Badge>
+                  ) : (
+                    <Badge
+                      className="text-muted-foreground"
+                      variant="secondary"
+                    >
+                      Uncategorized
+                    </Badge>
+                  )}
+                </Field>
+                {description && (
+                  <Field className="col-span-full" label="Description">
+                    <p className="max-w-prose">{description}</p>
+                  </Field>
+                )}
+              </dl>
+            </CardContent>
           </div>
-          {model && <p className="text-muted-foreground text-sm">{model}</p>}
-          <div className="flex flex-wrap items-center gap-2 text-sm">
-            {manufacturer && (
-              <span className="text-muted-foreground">{manufacturer}</span>
-            )}
-            {category ? (
-              <Badge variant="outline">{category.name}</Badge>
-            ) : (
-              <Badge className="text-muted-foreground" variant="secondary">
-                Uncategorized
-              </Badge>
-            )}
-          </div>
-          {description && <p className="max-w-prose text-sm">{description}</p>}
-        </div>
 
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <Stat
-            hint="Baseline plus Adjustments"
-            label="Quantity"
-            value={component.quantity}
-          />
-          <Stat
-            hint={
-              component.minimumQuantity > 0 ? "Wanted on hand" : "Not tracked"
-            }
-            label="Minimum quantity"
-            value={component.minimumQuantity}
-          />
-          <Stat
-            hint="Summed from Adjustments"
-            label="Units purchased"
-            value={totals?.purchased ?? "-"}
-          />
-          <Stat
-            hint="Summed from Adjustments"
-            label="Units used"
-            value={totals?.used ?? "-"}
-          />
-        </div>
-        <p className="-mt-3 text-muted-foreground text-xs">
-          Purchased and used are summed from Adjustments only, so purchased
-          minus used does not equal the Quantity, which also holds the starting
-          baseline.
-        </p>
+          <dl className="grid grid-cols-2 divide-x border-t lg:w-48 lg:grid-cols-1 lg:divide-x-0 lg:divide-y lg:border-t-0 lg:border-l">
+            <div className="flex flex-col items-center justify-center gap-1 p-4 text-center">
+              <dt className="text-muted-foreground text-sm">Quantity</dt>
+              <dd className="font-heading font-medium text-2xl tabular-nums">
+                {component.quantity}
+              </dd>
+            </div>
+            <div className="flex flex-col items-center justify-center gap-1 p-4 text-center">
+              <dt className="text-muted-foreground text-sm">Minimum</dt>
+              <dd className="font-heading font-medium text-2xl tabular-nums">
+                {component.minimumQuantity}
+              </dd>
+            </div>
+          </dl>
+        </Card>
 
         <section className="flex flex-1 flex-col gap-3">
           <h3 className="font-heading font-medium text-base">History</h3>

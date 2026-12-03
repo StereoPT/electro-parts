@@ -6,7 +6,7 @@ A personal inventory of the electronic components you own, and how many of each.
 
 - **Components**: keep a list of the parts you own, with name, manufacturer, description and quantity.
 - **Categories**: group Components into a flat list of Categories (e.g. "Resistors"), and see how many Components each one holds.
-- **Component details page**: click a Component's name to see its header, stock state, Quantity and Minimum Quantity, the units purchased and used (summed from its Adjustments), and its full Adjustment history. Adjust, edit and delete are available there too.
+- **Component details page**: click a Component's name to see its header, stock state, Quantity and Minimum Quantity, and its full Adjustment history. Adjust, edit and delete are available there too.
 - **Minimum Quantity**: set how many of a Component you want on hand. Components at or below it are flagged as low stock, and at zero as out of stock.
 - **Adjustments**: record a Purchase or a Usage (for example, in a project) with a date and a reason. Quantity changes only through Adjustments, so the history always explains the number.
 - **Adjustments page**: a read-only history of every Adjustment, newest first.

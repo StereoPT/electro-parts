@@ -22,7 +22,6 @@ const ComponentPage = async ({
     queryClient.query(getComponentAdjustmentsOptions(componentId)).catch(noop),
   ]);
 
-  // null means the id is unknown; a failed read (undefined) is left to the client.
   if (component === null) {
     notFound();
   }

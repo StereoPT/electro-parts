@@ -3,7 +3,6 @@ import { Badge } from "@/components/ui/badge";
 type StockBadgeProps = {
   quantity: number;
   minimumQuantity: number;
-  // The table leaves in-stock Components unbadged; the details page names it.
   showInStock?: boolean;
 };
 
