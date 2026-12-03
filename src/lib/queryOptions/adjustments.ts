@@ -1,5 +1,5 @@
 import { GetAdjustments } from "@/actions/adjustments/GetAdjustments";
-import { GetComponentAdjustments } from "@/actions/adjustments/GetComponentAdjustments";
+import { GetComponentAdjustments } from "@/actions/components/GetComponentAdjustments";
 import { KEYS } from "@/constants/queryKeys";
 import { queryOptions } from "@tanstack/react-query";
 

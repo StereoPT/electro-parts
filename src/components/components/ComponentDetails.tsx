@@ -1,6 +1,7 @@
 "use client";
 
 import { ComponentDetailsActions } from "@/components/components/ComponentDetailsActions";
+import { Detail } from "@/components/components/Detail";
 import { StockBadge } from "@/components/components/StockBadge";
 import { EmptyState } from "@/components/layout/EmptyState";
 import { LoadingState } from "@/components/layout/LoadingState";
@@ -11,7 +12,6 @@ import { adjustmentColumns } from "@/constants/adjustmentColumns";
 import { useComponentAdjustments } from "@/hooks/adjustments/useComponentAdjustments";
 import { useComponent } from "@/hooks/components/useComponent";
 import { DataTable } from "@stereopt/data-table";
-import { cn } from "cn";
 import { History } from "lucide-react";
 
 const historyColumns = adjustmentColumns.filter(
@@ -21,21 +21,6 @@ const historyColumns = adjustmentColumns.filter(
 type ComponentDetailsProps = {
   componentId: string;
 };
-
-type FieldProps = {
-  label: string;
-  className?: string;
-  children: React.ReactNode;
-};
-
-const Field = ({ label, className, children }: FieldProps) => (
-  <div className={cn("flex flex-col gap-0.5", className)}>
-    <dt className="text-muted-foreground text-xs uppercase tracking-wide">
-      {label}
-    </dt>
-    <dd className="text-sm">{children}</dd>
-  </div>
-);
 
 export const ComponentDetails = ({ componentId }: ComponentDetailsProps) => {
   const { data: component } = useComponent(componentId);
@@ -76,9 +61,9 @@ export const ComponentDetails = ({ componentId }: ComponentDetailsProps) => {
             </CardHeader>
             <CardContent>
               <dl className="grid grid-cols-2 content-start gap-4 sm:grid-cols-3">
-                <Field label="Manufacturer">{manufacturer || "-"}</Field>
-                <Field label="Model">{model || "-"}</Field>
-                <Field label="Category">
+                <Detail label="Manufacturer">{manufacturer || "-"}</Detail>
+                <Detail label="Model">{model || "-"}</Detail>
+                <Detail label="Category">
                   {category ? (
                     <Badge variant="outline">{category.name}</Badge>
                   ) : (
@@ -89,11 +74,11 @@ export const ComponentDetails = ({ componentId }: ComponentDetailsProps) => {
                       Uncategorized
                     </Badge>
                   )}
-                </Field>
+                </Detail>
                 {description && (
-                  <Field className="col-span-full" label="Description">
+                  <Detail className="col-span-full" label="Description">
                     <p className="max-w-prose">{description}</p>
-                  </Field>
+                  </Detail>
                 )}
               </dl>
             </CardContent>
