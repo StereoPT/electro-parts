@@ -31,7 +31,7 @@ export const Components = () => {
       columns={componentColumns}
       config={{
         search: {
-          filterFields: ["name", "model", "manufacturer"],
+          filterFields: ["name", "model", "manufacturer", "category"],
           placeholder: "Search components…",
         },
       }}

@@ -35,7 +35,7 @@ export const componentColumns: ColumnDef<ComponentRow>[] = [
   {
     id: "category",
     header: "Category",
-    accessorFn: (component) => component.category?.name,
+    accessorFn: (component) => component.category?.name ?? "",
     cell: ({ row }) => {
       const category = row.original.category;
 
