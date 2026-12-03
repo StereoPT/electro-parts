@@ -1,9 +1,10 @@
 "use client";
 
 import type { ComponentRow } from "@/actions/components/GetComponents";
+import { CategoryBadge } from "@/components/categories/CategoryBadge";
 import { ComponentActions } from "@/components/components/ComponentActions";
 import { StockBadge } from "@/components/components/StockBadge";
-import { Badge } from "@/components/ui/badge";
+import { ROUTES } from "@/constants/routes";
 import type { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
 
@@ -18,7 +19,7 @@ export const componentColumns: ColumnDef<ComponentRow>[] = [
         <div className="flex flex-col">
           <Link
             className="self-start hover:underline"
-            href={`/components/${id}`}
+            href={ROUTES.component(id)}
           >
             {name}
           </Link>
@@ -43,15 +44,7 @@ export const componentColumns: ColumnDef<ComponentRow>[] = [
     header: "Category",
     accessorFn: (component) => component.category?.name,
     cell: ({ row }) => {
-      const category = row.original.category;
-
-      return category ? (
-        <Badge variant="outline">{category.name}</Badge>
-      ) : (
-        <Badge className="text-muted-foreground" variant="secondary">
-          Uncategorized
-        </Badge>
-      );
+      return <CategoryBadge category={row.original.category} />;
     },
   },
   {

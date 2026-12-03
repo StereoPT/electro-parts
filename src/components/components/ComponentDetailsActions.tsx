@@ -4,30 +4,34 @@ import { RecordAdjustmentDialog } from "@/components/adjustments/dialogs/RecordA
 import { EditComponentDialog } from "@/components/components/dialogs/EditComponentDialog";
 import { DeleteDialog } from "@/components/layout/DeleteDialog";
 import { Button } from "@/components/ui/button";
-import type { Component } from "@/generated/prisma/client";
+import { ROUTES } from "@/constants/routes";
+import { useComponent } from "@/hooks/components/useComponent";
 import { useDeleteComponent } from "@/hooks/components/useDeleteComponent";
 import { Edit, PackagePlus, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 
 type ComponentDetailsActionsProps = {
-  component: Component;
+  componentId: string;
 };
 
 export const ComponentDetailsActions = ({
-  component,
+  componentId,
 }: ComponentDetailsActionsProps) => {
   const router = useRouter();
+  const { data: component } = useComponent(componentId);
   const [showDeleteAlert, setShowDeleteAlert] = useState(false);
   const [showEditDialog, setShowEditDialog] = useState(false);
   const [showAdjustDialog, setShowAdjustDialog] = useState(false);
 
-  const { mutateAsync, isPending } = useDeleteComponent(component.id);
+  const { mutateAsync, isPending } = useDeleteComponent(componentId);
 
   const onDelete = useCallback(async () => {
     await mutateAsync();
-    router.push("/components");
+    router.push(ROUTES.components);
   }, [mutateAsync, router]);
+
+  if (!component) return null;
 
   return (
     <>
@@ -50,7 +54,7 @@ export const ComponentDetailsActions = ({
 
       {showEditDialog && (
         <EditComponentDialog
-          componentId={component.id}
+          componentId={componentId}
           onOpenChange={setShowEditDialog}
           open={showEditDialog}
         />
@@ -58,7 +62,7 @@ export const ComponentDetailsActions = ({
 
       {showAdjustDialog && (
         <RecordAdjustmentDialog
-          componentId={component.id}
+          componentId={componentId}
           componentName={component.name}
           onOpenChange={setShowAdjustDialog}
           open={showAdjustDialog}
