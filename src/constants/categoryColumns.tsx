@@ -2,12 +2,23 @@
 
 import type { CategoryRow } from "@/actions/categories/GetCategories";
 import { CategoryActions } from "@/components/categories/CategoryActions";
+import { ROUTES } from "@/constants/routes";
 import type { ColumnDef } from "@tanstack/react-table";
+import Link from "next/link";
 
 export const categoryColumns: ColumnDef<CategoryRow>[] = [
   {
     accessorKey: "name",
     header: "Name",
+    cell: ({ row }) => {
+      const { id, name } = row.original;
+
+      return (
+        <Link className="hover:underline" href={ROUTES.category(id)}>
+          {name}
+        </Link>
+      );
+    },
   },
   {
     id: "components",
