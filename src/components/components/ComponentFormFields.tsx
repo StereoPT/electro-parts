@@ -17,6 +17,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { FormType } from "@/constants/formType";
 import { useCategories } from "@/hooks/categories/useCategories";
+import { useComponents } from "@/hooks/components/useComponents";
 import type {
   addComponentSchemaType,
   editComponentSchemaType,
@@ -37,6 +38,21 @@ export const ComponentFormFields = ({
 }: ComponentFormFieldsProps) => {
   const { control } = useFormContext<ComponentSchema>();
   const { data: categories } = useCategories();
+  const { data: components } = useComponents();
+
+  // Manufacturers are compared exactly, so suggesting the spellings already in
+  // use keeps "Yageo" from drifting into "yageo" as a second Component.
+  const manufacturers = useMemo(() => {
+    if (!components) return [];
+
+    return [
+      ...new Set(
+        components
+          .map((component) => component.manufacturer)
+          .filter((manufacturer): manufacturer is string => !!manufacturer),
+      ),
+    ].sort((a, b) => a.localeCompare(b));
+  }, [components]);
 
   const categoryItems = useMemo(() => {
     if (!categories) return [];
@@ -78,9 +94,16 @@ export const ComponentFormFields = ({
             </FieldLabel>
             <Input
               {...field}
+              autoComplete="off"
               id={`${formId}-manufacturer`}
+              list={`${formId}-manufacturer-options`}
               placeholder="Manufacturer"
             />
+            <datalist id={`${formId}-manufacturer-options`}>
+              {manufacturers.map((manufacturer) => (
+                <option key={manufacturer} value={manufacturer} />
+              ))}
+            </datalist>
             {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
