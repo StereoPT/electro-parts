@@ -1,25 +1,24 @@
-## Details
+## Summary
 
-<!-- A clear and concise description of what this PR does. -->
+<!-- One line on what changes, then the smallest view that makes the point:
+a diff-sketch, call tree, component tree, file tree or pseudocode. -->
 
-## Type of Change
+Closes #. Part of #.
 
-- [ ] Bug fix
-- [ ] New feature
-- [ ] Refactor / code improvement
-- [ ] DB migration
-- [ ] Dependency update
-- [ ] Other (describe below)
+## Evidence
 
-## Changes Made
+<!-- Concrete proof it works: before and after, a screenshot, command output.
+Say what you did not check. -->
 
-<!-- List the key changes in this PR. -->
+- **Before:**
+  **After:**
 
-- 
+## Merge Danger
 
-## Checklist
+**Door:** <!-- one-way or two-way -->
 
-- [ ] Code follows the project's style guidelines
-- [ ] No console logs or debug code left behind
-- [ ] DB migrations are included (if applicable)
-- [ ] Tested locally and works as expected
+<!-- Why: migrations, data changes and anything hard to reverse make it one-way. -->
+
+**Blast Radius:** <!-- one word, e.g. Database, Components table, CI -->
+
+<!-- Optional: what could break once this merges, and what depends on it. -->
