@@ -1,9 +1,8 @@
 "use client";
 
-import { Detail } from "@/components/components/Detail";
 import { EmptyState } from "@/components/layout/EmptyState";
 import { LoadingState } from "@/components/layout/LoadingState";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { componentColumns } from "@/constants/componentColumns";
 import { useCategory } from "@/hooks/categories/useCategory";
 import { useCategoryComponents } from "@/hooks/categories/useCategoryComponents";
@@ -47,11 +46,6 @@ export const CategoryDetails = ({ categoryId }: CategoryDetailsProps) => {
           <CardHeader>
             <CardTitle className="text-xl">{category.name}</CardTitle>
           </CardHeader>
-          <CardContent>
-            <dl>
-              <Detail label="Components">{components?.length ?? "-"}</Detail>
-            </dl>
-          </CardContent>
         </div>
 
         <dl className="grid grid-cols-3 divide-x border-t lg:w-96 lg:border-t-0 lg:border-l">
