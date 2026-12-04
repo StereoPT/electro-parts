@@ -46,17 +46,17 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 ## Scripts
 
-| Command                | What it does                  |
-| ---------------------- | ----------------------------- |
-| `pnpm dev`             | Start the development server |
-| `pnpm build`           | Build for production          |
-| `pnpm start`           | Run the production build      |
-| `pnpm lint`            | Check code with Biome         |
-| `pnpm lint:fix`        | Fix what Biome can fix        |
-| `pnpm format`          | Check formatting with Biome   |
-| `pnpm format:fix`      | Format code with Biome        |
-| `pnpm typecheck`       | Generate types and run `tsc`  |
-| `pnpm db:generate`     | Generate the Prisma client    |
+| Command            | What it does                 |
+| ------------------ | ---------------------------- |
+| `pnpm dev`         | Start the development server |
+| `pnpm build`       | Build for production         |
+| `pnpm start`       | Run the production build     |
+| `pnpm lint`        | Check code with Biome        |
+| `pnpm lint:fix`    | Fix what Biome can fix       |
+| `pnpm format`      | Check formatting with Biome  |
+| `pnpm format:fix`  | Format code with Biome       |
+| `pnpm typecheck`   | Generate types and run `tsc` |
+| `pnpm db:generate` | Generate the Prisma client   |
 
 ## Project structure
 
