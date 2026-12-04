@@ -6,6 +6,7 @@ import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { componentColumns } from "@/constants/componentColumns";
 import { useCategory } from "@/hooks/categories/useCategory";
 import { useCategoryComponents } from "@/hooks/categories/useCategoryComponents";
+import { StockState } from "@/constants/stockState";
 import { getStockState } from "@/lib/stockState";
 import { DataTable } from "@stereopt/data-table";
 import { Cpu } from "lucide-react";
@@ -31,8 +32,8 @@ export const CategoryDetails = ({ categoryId }: CategoryDetailsProps) => {
       const state = getStockState(quantity, minimumQuantity);
 
       sum.unitsInStock += quantity;
-      if (state === "low") sum.low += 1;
-      if (state === "out") sum.out += 1;
+      if (state === StockState.LOW) sum.low += 1;
+      if (state === StockState.OUT) sum.out += 1;
 
       return sum;
     },

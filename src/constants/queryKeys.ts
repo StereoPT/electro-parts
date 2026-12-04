@@ -14,9 +14,9 @@ export const KEYS = {
   categories: [CATEGORIES],
   category: (categoryId: string) => [CATEGORIES, categoryId],
   categoryComponents: (categoryId: string) => [
-    COMPONENTS,
     CATEGORIES,
     categoryId,
+    COMPONENTS,
   ],
 
   adjustments: [ADJUSTMENTS],

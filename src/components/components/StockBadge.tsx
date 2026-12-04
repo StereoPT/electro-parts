@@ -1,4 +1,5 @@
 import { Badge } from "@/components/ui/badge";
+import { StockState } from "@/constants/stockState";
 import { getStockState } from "@/lib/stockState";
 
 type StockBadgeProps = {
@@ -14,7 +15,7 @@ export const StockBadge = ({
 }: StockBadgeProps) => {
   const state = getStockState(quantity, minimumQuantity);
 
-  if (state === "out") {
+  if (state === StockState.OUT) {
     return minimumQuantity > 0 ? (
       <Badge variant="destructive">Out of stock</Badge>
     ) : (
@@ -24,7 +25,7 @@ export const StockBadge = ({
     );
   }
 
-  if (state === "low") {
+  if (state === StockState.LOW) {
     return (
       <Badge className="bg-amber-500/15 text-amber-700 dark:text-amber-400">
         Low stock
