@@ -33,6 +33,7 @@ These come from `GLOSSARY.md` and `docs/adr/`. Do not propose changes that go ag
 - Categories: a flat list with add, update and delete, and the number of Components in each
 - A component details page, reached from the Components table, with stats and the Component's Adjustment history
 - A category details page, reached from the Categories table, with stock stats and the Category's Components
+- A dashboard with Components and Categories cards, each showing its total and linking to its table
 - Minimum Quantity, with low stock and out of stock states
 - Adjustments (Purchase and Usage) with a date and a reason
 - A read-only Adjustments page listing every Adjustment, newest first
@@ -40,5 +41,4 @@ These come from `GLOSSARY.md` and `docs/adr/`. Do not propose changes that go ag
 
 ## Already planned (do not duplicate)
 
-- A dashboard page
 - CI: version bumping and container image creation on each release, like Coin Guard
