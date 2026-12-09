@@ -8,7 +8,9 @@ Electro Parts is a personal inventory of the electronic components one person ow
 
 ## Rejected
 
-- Nothing has been rejected yet. When an `auto-improve` PR is closed without merging, add its idea here with the reason.
+- **Hint text under the Quantity and Minimum quantity fields in the component form** (PR #60). The owner judged it unnecessary.
+
+When an `auto-improve` PR is closed without merging, add its idea here with the reason.
 
 ## Off limits for the automation
 
