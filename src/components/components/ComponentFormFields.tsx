@@ -2,6 +2,7 @@
 
 import {
   Field,
+  FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
@@ -139,6 +140,7 @@ export const ComponentFormFields = ({
               <FieldLabel htmlFor={`${formId}-quantity`}>Quantity</FieldLabel>
               <Input
                 {...field}
+                aria-describedby={`${formId}-quantity-hint`}
                 disabled={type === FormType.EDIT}
                 id={`${formId}-quantity`}
                 inputMode="numeric"
@@ -148,6 +150,11 @@ export const ComponentFormFields = ({
                 type="number"
                 value={Number.isNaN(field.value) ? "" : field.value}
               />
+              <FieldDescription id={`${formId}-quantity-hint`}>
+                {type === FormType.EDIT
+                  ? "Change it by recording an adjustment."
+                  : "Starting quantity."}
+              </FieldDescription>
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
           )}
@@ -163,6 +170,7 @@ export const ComponentFormFields = ({
               </FieldLabel>
               <Input
                 {...field}
+                aria-describedby={`${formId}-minimum-quantity-hint`}
                 id={`${formId}-minimum-quantity`}
                 inputMode="numeric"
                 onChange={(event) => field.onChange(event.target.valueAsNumber)}
@@ -171,6 +179,9 @@ export const ComponentFormFields = ({
                 type="number"
                 value={Number.isNaN(field.value) ? "" : field.value}
               />
+              <FieldDescription id={`${formId}-minimum-quantity-hint`}>
+                0 means no minimum is tracked.
+              </FieldDescription>
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
           )}
