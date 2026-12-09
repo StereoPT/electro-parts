@@ -26,12 +26,14 @@ These come from `GLOSSARY.md` and `docs/adr/`. Do not propose changes that go ag
 - **Adjustments have two kinds only: Purchase and Usage.** Do not add other kinds.
 - **No project model.** Usage names the project in its reason text. Do not add allocation, reservation or a projects entity.
 - **Categories are a flat list.** They do not nest, and a Component has at most one Category. Do not add nesting, tags or multiple Categories.
-- **Names are compared exactly.** "NE555" and "ne555" are two Components. Do not add case-insensitive matching or merging.
+- **A Component is identified by name, Manufacturer and Model together.** The same name with another Manufacturer or Model is a different Component. Do not make the name alone unique, and do not merge Components that differ in any of the three.
+- **Names, Manufacturers and Models are compared exactly.** "NE555" and "ne555" are two Components. Do not add case-insensitive matching or merging.
+- **The Model is kept apart from the name.** Do not put the Model back into the name, and do not make it required.
 - **Data access goes through Server Actions** (ADR 0001). Do not add hand-written Route Handlers or a parallel REST layer.
 
 ## Already built (do not re-propose)
 
-- Components: list, add, update and delete, with name, manufacturer, description and quantity
+- Components: list, add, update and delete, with name, manufacturer, optional model, description and quantity
 - Categories: a flat list with add, update and delete, and the number of Components in each
 - A component details page, reached from the Components table, with stats and the Component's Adjustment history
 - A category details page, reached from the Categories table, with stock stats and the Category's Components
@@ -39,8 +41,11 @@ These come from `GLOSSARY.md` and `docs/adr/`. Do not propose changes that go ag
 - Minimum Quantity, with low stock and out of stock states
 - Adjustments (Purchase and Usage) with a date and a reason
 - A read-only Adjustments page listing every Adjustment, newest first
+- Table search over Components (name, manufacturer, model, category) and over Adjustments (reason)
+- A quantity preview in the adjust dialog, showing the result before saving
 - PostgreSQL through Prisma, and a Dockerfile for building the app image
+- CI: PR checks, automatic version bumping, and a manual Release workflow that publishes the container image to GHCR
 
 ## Already planned (do not duplicate)
 
-- CI: version bumping and container image creation on each release, like Coin Guard
+- Nothing is planned yet.
