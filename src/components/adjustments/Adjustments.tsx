@@ -29,8 +29,8 @@ export const Adjustments = () => {
       columns={adjustmentColumns}
       config={{
         search: {
-          filterFields: ["reason"],
-          placeholder: "Search reasons or projects…",
+          filterFields: ["component", "reason"],
+          placeholder: "Search components, reasons or projects…",
         },
       }}
       data={adjustments}

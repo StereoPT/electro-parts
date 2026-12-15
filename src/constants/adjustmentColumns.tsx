@@ -18,13 +18,14 @@ export const adjustmentColumns: ColumnDef<AdjustmentRow>[] = [
     header: "Component",
     accessorFn: (adjustment) => adjustment.component.name,
     cell: ({ row }) => {
-      const { name, manufacturer } = row.original.component;
+      const { name, manufacturer, model } = row.original.component;
+      const details = [manufacturer, model].filter(Boolean).join(" · ");
 
       return (
         <span>
           {name}
-          {manufacturer && (
-            <span className="text-muted-foreground"> · {manufacturer}</span>
+          {details && (
+            <span className="text-muted-foreground"> · {details}</span>
           )}
         </span>
       );
