@@ -44,6 +44,7 @@ export const RecordAdjustmentDialog = ({
     resolver: zodResolver(recordAdjustmentSchema),
     defaultValues: {
       ...defaultAdjustmentValues,
+      kind: quantity === 0 ? "PURCHASE" : defaultAdjustmentValues.kind,
       date: today(),
     },
   });
